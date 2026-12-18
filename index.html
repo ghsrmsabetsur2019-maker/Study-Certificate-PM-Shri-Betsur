@@ -543,14 +543,6 @@
             btn.insertAdjacentElement('afterend', pick);
         });
 
-        function setToday() {
-    var el = document.getElementById('f-date');
-    var d = new Date();
-    el.value = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
-    el.dispatchEvent(new Event('input'));
-    el.dispatchEvent(new Event('blur'));
-}
-setToday();
     </script>
 
 <style>
@@ -579,7 +571,17 @@ setToday();
 
 
 
-
+<script>
+(function () {
+    var fields = document.querySelectorAll('.date-field');
+    var el = fields[fields.length - 1];   // the last date box = footer ದಿನಾಂಕ
+    var d = new Date();
+    function p(n) { return ('0' + n).slice(-2); }
+    el.value = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+    el.dispatchEvent(new Event('input'));
+    el.dispatchEvent(new Event('blur'));
+})();
+</script>
 
 
 
