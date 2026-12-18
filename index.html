@@ -205,7 +205,25 @@
         .print-btn:hover {
             background-color: #219150;
         }
-
+.cal-btn {
+    border: 1px solid #7f8c8d;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 5px;
+    margin-left: 3px;
+    vertical-align: middle;
+}
+.cal-hidden {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    padding: 0;
+    pointer-events: none;
+}
         /* Print Specific Setup */
         @media print {
             html, body {
@@ -358,7 +376,7 @@
         <div class="footer-section">
             <div class="footer-left">
                 ದಿನಾಂಕ : <input type="text" class="date-field" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" style="width: 140px;"><br><br>
-                ಸ್ಥಳ : <input type="text" placeholder="ಸ್ಥಳ" style="width: 150px;">
+                ಸ್ಥಳ : <input type="text" value="ಬೆಟಸೂರ" placeholder="ಸ್ಥಳ" style="width: 150px;">
             </div>
             <div class="footer-right">
                 <div class="dotted-line"></div>
@@ -480,6 +498,31 @@
                 el.classList.toggle('invalid', !ok);
                 updateWords(el);
             });
+        });
+                document.querySelectorAll('.date-field').forEach(function(el) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cal-btn no-print';
+            btn.textContent = '📅';
+
+            var pick = document.createElement('input');
+            pick.type = 'date';
+            pick.className = 'cal-hidden no-print';
+
+            btn.addEventListener('click', function() {
+                if (pick.showPicker) pick.showPicker(); else pick.focus();
+            });
+
+            pick.addEventListener('change', function() {
+                if (!pick.value) return;
+                var p = pick.value.split('-');
+                el.value = p[2] + '/' + p[1] + '/' + p[0];
+                el.classList.remove('invalid');
+                updateWords(el);
+            });
+
+            el.insertAdjacentElement('afterend', btn);
+            btn.insertAdjacentElement('afterend', pick);
         });
     </script>
 
