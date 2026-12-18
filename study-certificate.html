@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="kn"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Fixed Desktop View width for Mobile & GitHub Pages -->
+    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <title>ಶಾಲಾ ದಾಖಲಾತಿ ದೃಢೀಕರಣ ಪತ್ರ - Study Certificate</title>
+    <style>
+        /* A4 Strict Page Setup */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm 8mm 10mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Kannada', 'Tunga', 'Kailasa', Arial, sans-serif;
+            margin: 0;
+            padding: 20px 10px;
+            background-color: #f5f5f5;
+            color: #000;
+            width: 1024px; /* Fixed width to force desktop view */
+            margin: 0 auto;
+        }
+
+        /* Outer Border Container designed for 1-Page A4 output */
+        .document-page {
+            width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 22px 28px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            border: 2px solid #000;
+            border-radius: 4px;
+        }
+
+        /* Title Style */
+        .title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header Info (School Header) */
+        .header-section {
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        /* Input Box Styles */
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px dashed #7f8c8d;
+            font-family: inherit;
+            font-size: 14.5px;
+            outline: none;
+            background: transparent;
+            padding: 1px 4px;
+            color: #000;
+        }
+
+        input.date-field {
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        .date-words {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        input.date-field.invalid {
+            color: #c0392b;
+            border-bottom: 1px dashed #c0392b;
+        }
+
+        input::placeholder {
+            color: #95a5a6;
+            font-weight: normal;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 15px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        td {
+            padding: 5px 8px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        td.field-label {
+            width: 42%;
+            font-weight: bold;
+        }
+
+        td.field-input {
+            width: 58%;
+        }
+
+        /* Passport Photo Upload Box Inside Table */
+        .photo-box {
+            width: 100px;
+            height: 120px;
+            border: 2px dashed #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            background-color: #fafafa;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-box span {
+            font-size: 11px;
+            font-weight: bold;
+            color: #555;
+            padding: 2px;
+        }
+
+        .photo-box input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Declaration Note */
+        .declaration-text {
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0 25px 0;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 20px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .footer-left {
+            line-height: 1.8;
+        }
+
+        .footer-right {
+            text-align: center;
+            width: 45%;
+        }
+
+        .dotted-line {
+            border-bottom: 2px dotted #000;
+            margin-bottom: 6px;
+        }
+
+        .print-btn {
+            display: block;
+            margin: 0 auto 15px auto;
+            padding: 10px 24px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .print-btn:hover {
+            background-color: #219150;
+        }
+
+        /* Print Specific Setup */
+        @media print {
+            html, body {
+                height: auto !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background-color: #fff;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .document-page {
+                box-shadow: none;
+                padding: 15px 20px;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border: 2px solid #000 !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            input {
+                max-width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .photo-box {
+                border: 1px solid #000 !important;
+            }
+            .photo-box span {
+                display: none;
+            }
+            input {
+                border-bottom: none !important;
+            }
+            input::placeholder {
+                color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Print A4 / Save PDF</button>
+
+    <div class="document-page">
+        
+        <div class="title">ಶಾಲಾ ದಾಖಲಾತಿ ದೃಢೀಕರಣ ಪತ್ರ</div>
+
+        <!-- School Header Info -->
+        <div class="header-section">
+            <div class="header-row">
+                <div><strong>ಶೈಕ್ಷಣಿಕ ವರ್ಷ :</strong> <input type="text" value="2026-27" style="width: 120px; font-weight: bold; color: #27ae60; text-align: center;"></div>
+                <div><strong>SCHOOL DISE :</strong> <input type="text" value="29011201001" placeholder="DISE Code" style="width: 150px; font-weight: bold;"></div>
+            </div>
+            <div style="margin-bottom: 4px;">
+                <strong>ಸರ್ಕಾರಿ ಕಿರಿಯ/ಹಿರಿಯ ಪ್ರಾಥಮಿಕ/ಪ್ರೌಢ ಶಾಲೆ :</strong> 
+                <input type="text" value="ಪಿಎಂ ಶ್ರೀ ಕರ್ನಾಟಕ ಪಬ್ಲಿಕ್ ಸ್ಕೂಲ್, ಬೆಟಸೂರ" placeholder="ಶಾಲೆಯ ಹೆಸರು" style="width: 380px; font-weight: bold; color: #27ae60;">
+            </div>
+            <div class="header-row">
+                <div><strong>ಕ್ಲಸ್ಟರ್ :</strong> <input type="text" value="ಉಗರಗೋಳ" placeholder="ಕ್ಲಸ್ಟರ್ ಹೆಸರು" style="width: 160px;"></div>
+                <div><strong>ತಾಲೂಕು :</strong> <input type="text" value="ಸವದತ್ತಿ" placeholder="ತಾಲೂಕು" style="width: 150px;"></div>
+                <div><strong>ಜಿಲ್ಲೆ :</strong> <input type="text" value="ಬೆಳಗಾವಿ" placeholder="ಜಿಲ್ಲೆ" style="width: 150px;"></div>
+            </div>
+        </div>
+
+        <!-- Student Details Table -->
+        <table>
+            <tbody>
+                <tr>
+                    <td class="field-label">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</td>
+                    <td class="field-input"><input type="text" placeholder="ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು" style="width: 95%;"></td>
+                    <!-- Photo Column spanning 4 rows -->
+                    <td rowspan="4" style="width: 120px; text-align: center; vertical-align: middle;">
+                        <div class="photo-box">
+                            <span id="photo-text">ವಿದ್ಯಾರ್ಥಿಯ ಭಾವಚಿತ್ರ<br>(ಕ್ಲಿಕ್ ಮಾಡಿ ಸೇರಿಸಿ)</span>
+                            <img id="photo-preview" alt="ವಿದ್ಯಾರ್ಥಿ ಭಾವಚಿತ್ರ">
+                            <input type="file" accept="image/*" onchange="previewImage(event)">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="field-label">SATS ಸಂಖ್ಯೆ</td>
+                    <td class="field-input"><input type="text" placeholder="SATS ಸಂಖ್ಯೆ"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ತಂದೆಯ ಹೆಸರು</td>
+                    <td class="field-input"><input type="text" placeholder="ತಂದೆಯ ಹೆಸರು"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ತಾಯಿಯ ಹೆಸರು</td>
+                    <td class="field-input"><input type="text" placeholder="ತಾಯಿಯ ಹೆಸರು"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ದಾಖಲಾತಿ ಸಂಖ್ಯೆ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ದಾಖಲಾತಿ ಸಂಖ್ಯೆ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ದಾಖಲಾತಿ ದಿನಾಂಕ</td>
+                    <td class="field-input" colspan="2"><input type="text" class="date-field" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" style="width: 105px;"> <span class="date-words"></span></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಜನ್ಮ ದಿನಾಂಕ</td>
+                    <td class="field-input" colspan="2"><input type="text" class="date-field" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" style="width: 105px;"> <span class="date-words"></span></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಧರ್ಮ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಧರ್ಮ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಜಾತಿ / ಉಪಜಾತಿ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಜಾತಿ / ಉಪಜಾತಿ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಓದುತ್ತಿರುವ ತರಗತಿ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ತರಗತಿ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಆಧಾರ್ ಸಂಖ್ಯೆ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಆಧಾರ್ ಸಂಖ್ಯೆ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಶಾಶ್ವತ ವಿಳಾಸ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಶಾಶ್ವತ ವಿಳಾಸ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಪ್ರಸ್ತುತ ವಿಳಾಸ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಪ್ರಸ್ತುತ ವಿಳಾಸ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" style="width: 90%;"></td>
+                </tr>
+                <tr>
+                    <td class="field-label">ದೃಢೀಕರಣದ ಉದ್ದೇಶ</td>
+                    <td class="field-input" colspan="2"><input type="text" placeholder="ಉದ್ದೇಶ (ಉದಾ: ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕಾಗಿ)" style="width: 90%;"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Declaration Text -->
+        <div class="declaration-text">
+            ಈ ಮೇಲ್ಕಂಡ ಮಾಹಿತಿಗಳನ್ನು ಶಾಲೆಯ ದಾಖಲಾತಿಗಳ ಪ್ರಕಾರ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer-section">
+            <div class="footer-left">
+                ದಿನಾಂಕ : <input type="text" class="date-field" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" style="width: 140px;"><br><br>
+                ಸ್ಥಳ : <input type="text" placeholder="ಸ್ಥಳ" style="width: 150px;">
+            </div>
+            <div class="footer-right">
+                <div class="dotted-line"></div>
+                ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ<br>
+                (ಮೊಹರಿನೊಂದಿಗೆ)
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript to handle photo upload preview -->
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('photo-preview');
+                const text = document.getElementById('photo-text');
+                output.src = reader.result;
+                output.style.display = 'block';
+                text.style.display = 'none';
+            };
+            if(event.target.files[0]){
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- dd/mm/yyyy date mask and validation -->
+    <script>
+
+        var KN_UNITS = ['', 'ಒಂದು','ಎರಡು','ಮೂರು','ನಾಲ್ಕು','ಐದು','ಆರು','ಏಳು','ಎಂಟು','ಒಂಬತ್ತು','ಹತ್ತು',
+            'ಹನ್ನೊಂದು','ಹನ್ನೆರಡು','ಹದಿಮೂರು','ಹದಿನಾಲ್ಕು','ಹದಿನೈದು','ಹದಿನಾರು','ಹದಿನೇಳು','ಹದಿನೆಂಟು','ಹತ್ತೊಂಬತ್ತು'];
+        var KN_TENS = ['', '', 'ಇಪ್ಪತ್ತ','ಮೂವತ್ತ','ನಲವತ್ತ','ಐವತ್ತ','ಅರವತ್ತ','ಎಪ್ಪತ್ತ','ಎಂಬತ್ತ','ತೊಂಬತ್ತ'];
+        var KN_TENS_FULL = ['', '', 'ಇಪ್ಪತ್ತು','ಮೂವತ್ತು','ನಲವತ್ತು','ಐವತ್ತು','ಅರವತ್ತು','ಎಪ್ಪತ್ತು','ಎಂಬತ್ತು','ತೊಂಬತ್ತು'];
+        var KN_JOIN = ['', 'ೊಂದು','ೆರಡು','ಮೂರು','ನಾಲ್ಕು','ೈದು','ಾರು','ೇಳು','ೆಂಟು','ೊಂಬತ್ತು'];
+        var KN_HUNDREDS = ['', 'ನೂರ','ಇನ್ನೂರ','ಮುನ್ನೂರ','ನಾನೂರ','ಐನೂರ','ಆರುನೂರ','ಏಳುನೂರ','ಎಂಟುನೂರ','ಒಂಬೈನೂರ'];
+        var KN_MONTHS = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+
+        function knUnder100(n) {
+            if (n < 20) return KN_UNITS[n];
+            var t = Math.floor(n / 10), u = n % 10;
+            return u === 0 ? KN_TENS_FULL[t] : KN_TENS[t] + KN_JOIN[u];
+        }
+
+        function knYear(y) {
+            var th = Math.floor(y / 1000), rest = y % 1000;
+            var h = Math.floor(rest / 100), r = rest % 100;
+            var out = KN_UNITS[th] + ' ಸಾವಿರ';
+            if (rest === 0) return out;
+            out += 'ದ';
+            if (h > 0) {
+                out += ' ' + KN_HUNDREDS[h];
+                if (r === 0) return out.replace(/ನೂರ$/, 'ನೂರು').replace(/ನೂರ$/, 'ನೂರು');
+            }
+            if (r > 0) out += ' ' + knUnder100(r);
+            return out;
+        }
+
+        function dateToWords(str) {
+            var m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            if (!m) return '';
+            var d = +m[1], mo = +m[2], y = +m[3];
+            var dt = new Date(y, mo - 1, d);
+            if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+            if (y < 1900 || y > 2099) return '';
+            return knUnder100(d) + ' ' + KN_MONTHS[mo - 1] + ' ' + knYear(y);
+        }
+
+        function updateWords(el) {
+            var w = el.nextElementSibling;
+            while (w && !(w.classList && w.classList.contains('date-words'))) w = w.nextElementSibling;
+            if (w) w.textContent = dateToWords(el.value) ? '(' + dateToWords(el.value) + ')' : '';
+        }
+
+        document.querySelectorAll('.date-field').forEach(function(el) {
+            el.addEventListener('input', function() {
+                var v = el.value.replace(/\D/g, '').slice(0, 8);
+                if (v.length > 4) v = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+                else if (v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+                el.value = v;
+                el.classList.remove('invalid');
+                updateWords(el);
+            });
+            el.addEventListener('blur', function() {
+                if (!el.value) return;
+                var m = el.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+                var ok = false;
+                if (m) {
+                    var d = +m[1], mo = +m[2], y = +m[3];
+                    var dt = new Date(y, mo - 1, d);
+                    ok = dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+                }
+                el.classList.toggle('invalid', !ok);
+                updateWords(el);
+            });
+        });
+    </script>
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
