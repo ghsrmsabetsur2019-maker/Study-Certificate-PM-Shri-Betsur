@@ -542,6 +542,15 @@
             el.insertAdjacentElement('afterend', btn);
             btn.insertAdjacentElement('afterend', pick);
         });
+
+        function setToday() {
+    var el = document.getElementById('f-date');
+    var d = new Date();
+    el.value = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+    el.dispatchEvent(new Event('input'));
+    el.dispatchEvent(new Event('blur'));
+}
+setToday();
     </script>
 
 <style>
