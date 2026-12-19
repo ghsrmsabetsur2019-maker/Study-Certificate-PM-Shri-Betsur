@@ -224,6 +224,36 @@
     padding: 0;
     pointer-events: none;
 }
+
+.purpose-select {
+    display: block;
+    width: 90%;
+    margin-top: 5px;
+    padding: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid #7f8c8d;
+    border-radius: 4px;
+    background: #fff;
+}
+.photo-actions { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.photo-btn {
+    font-family: inherit; font-size: 12px; font-weight: bold;
+    padding: 4px 6px; border: 1px solid #7f8c8d;
+    background: #fff; border-radius: 4px; cursor: pointer;
+}
+.cam-modal {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+.cam-modal video { max-width: 90%; max-height: 65vh; background: #000; border-radius: 6px; }
+.cam-modal .cam-row { display: flex; gap: 14px; }
+.cam-modal button {
+    padding: 14px 26px; font-size: 22px; font-weight: bold;
+    border: none; border-radius: 8px; cursor: pointer;
+}
+.mirror { transform: scaleX(-1); }
         /* Print Specific Setup */
         @media print {
             html, body {
@@ -300,13 +330,18 @@
                     <td class="field-label">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</td>
                     <td class="field-input"><input type="text" placeholder="ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು" style="width: 95%;"></td>
                     <!-- Photo Column spanning 4 rows -->
-                    <td rowspan="4" style="width: 120px; text-align: center; vertical-align: middle;">
-                        <div class="photo-box">
-                            <span id="photo-text">ವಿದ್ಯಾರ್ಥಿಯ ಭಾವಚಿತ್ರ<br>(ಕ್ಲಿಕ್ ಮಾಡಿ ಸೇರಿಸಿ)</span>
-                            <img id="photo-preview" alt="ವಿದ್ಯಾರ್ಥಿ ಭಾವಚಿತ್ರ">
-                            <input type="file" accept="image/*" onchange="previewImage(event)">
-                        </div>
-                    </td>
+                  <td rowspan="4" style="width: 120px; text-align: center; vertical-align: middle;">
+    <div class="photo-box">
+        <span id="photo-text">ವಿದ್ಯಾರ್ಥಿಯ ಭಾವಚಿತ್ರ<br>(ಕ್ಲಿಕ್ ಮಾಡಿ ಸೇರಿಸಿ)</span>
+        <img id="photo-preview" alt="ವಿದ್ಯಾರ್ಥಿ ಭಾವಚಿತ್ರ">
+        <input type="file" id="gallery-input" accept="image/*" onchange="previewImage(event)">
+    </div>
+    <div class="photo-actions no-print">
+        <button type="button" class="photo-btn" onclick="document.getElementById('gallery-input').click()">🖼 ಗ್ಯಾಲರಿ</button>
+        <button type="button" class="photo-btn" onclick="openCamera()">📷 ಕ್ಯಾಮೆರಾ</button>
+    </div>
+    <input type="file" id="camera-input" accept="image/*" capture="environment" style="display:none" onchange="previewImage(event)">
+</td>
                 </tr>
                 <tr>
                     <td class="field-label">SATS ಸಂಖ್ಯೆ</td>
@@ -360,26 +395,27 @@
                     <td class="field-label">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</td>
                     <td class="field-input" colspan="2"><input type="text" placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" style="width: 90%;"></td>
                 </tr>
-                <tr>
+               <tr>
     <td class="field-label">ದೃಢೀಕರಣದ ಉದ್ದೇಶ</td>
     <td class="field-input" colspan="2">
-        <input type="text" list="purpose-list" placeholder="ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಬರೆಯಿರಿ ▼" style="width: 90%;">
-        <datalist id="purpose-list">
-            <option value="ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕಾಗಿ"></option>
-            <option value="ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆಯಲು"></option>
-            <option value="ಆಧಾರ್ ಕಾರ್ಡ್ ಮಾಡಿಸಲು / ತಿದ್ದುಪಡಿಗಾಗಿ"></option>
-            <option value="ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು"></option>
-            <option value="ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು"></option>
-            <option value="ಜನ್ಮ ದಿನಾಂಕ ತಿದ್ದುಪಡಿಗಾಗಿ"></option>
-            <option value="ಬಸ್ ಪಾಸ್ ಪಡೆಯಲು"></option>
-            <option value="ಪಾಸ್‌ಪೋರ್ಟ್ ಪಡೆಯಲು"></option>
-            <option value="ವಸತಿ ಶಾಲೆ / ವಸತಿ ನಿಲಯ ಪ್ರವೇಶಕ್ಕಾಗಿ"></option>
-            <option value="ಎನ್‌ಎಂಎಂಎಸ್ ಪರೀಕ್ಷೆಗಾಗಿ"></option>
-            <option value="ಕ್ರೀಡಾ / ಸ್ಪರ್ಧಾ ಕೂಟದಲ್ಲಿ ಭಾಗವಹಿಸಲು"></option>
-            <option value="ವಿಮೆ / ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಪಡೆಯಲು"></option>
-            <option value="ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಸೌಲಭ್ಯ ಪಡೆಯಲು"></option>
-            <option value="ವಿದ್ಯಾರ್ಥಿ ಗುರುತಿನ ಚೀಟಿಗಾಗಿ"></option>
-        </datalist>
+        <input type="text" id="purpose" placeholder="ಉದ್ದೇಶ ಬರೆಯಿರಿ" style="width: 90%;">
+        <select class="no-print purpose-select" onchange="document.getElementById('purpose').value = this.value; this.selectedIndex = 0;">
+            <option value="">▼ ಉದ್ದೇಶ ಆಯ್ಕೆ ಮಾಡಿ</option>
+            <option value="ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕಾಗಿ">ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕಾಗಿ</option>
+            <option value="ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆಯಲು">ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆಯಲು</option>
+            <option value="ಆಧಾರ್ ಕಾರ್ಡ್ ಮಾಡಿಸಲು / ತಿದ್ದುಪಡಿಗಾಗಿ">ಆಧಾರ್ ಕಾರ್ಡ್ ಮಾಡಿಸಲು / ತಿದ್ದುಪಡಿಗಾಗಿ</option>
+            <option value="ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು">ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು</option>
+            <option value="ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು">ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಲು</option>
+            <option value="ಜನ್ಮ ದಿನಾಂಕ ತಿದ್ದುಪಡಿಗಾಗಿ">ಜನ್ಮ ದಿನಾಂಕ ತಿದ್ದುಪಡಿಗಾಗಿ</option>
+            <option value="ಬಸ್ ಪಾಸ್ ಪಡೆಯಲು">ಬಸ್ ಪಾಸ್ ಪಡೆಯಲು</option>
+            <option value="ಪಾಸ್‌ಪೋರ್ಟ್ ಪಡೆಯಲು">ಪಾಸ್‌ಪೋರ್ಟ್ ಪಡೆಯಲು</option>
+            <option value="ವಸತಿ ಶಾಲೆ / ವಸತಿ ನಿಲಯ ಪ್ರವೇಶಕ್ಕಾಗಿ">ವಸತಿ ಶಾಲೆ / ವಸತಿ ನಿಲಯ ಪ್ರವೇಶಕ್ಕಾಗಿ</option>
+            <option value="ಎನ್‌ಎಂಎಂಎಸ್ ಪರೀಕ್ಷೆಗಾಗಿ">ಎನ್‌ಎಂಎಂಎಸ್ ಪರೀಕ್ಷೆಗಾಗಿ</option>
+            <option value="ಕ್ರೀಡಾ / ಸ್ಪರ್ಧಾ ಕೂಟದಲ್ಲಿ ಭಾಗವಹಿಸಲು">ಕ್ರೀಡಾ / ಸ್ಪರ್ಧಾ ಕೂಟದಲ್ಲಿ ಭಾಗವಹಿಸಲು</option>
+            <option value="ವಿಮೆ / ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಪಡೆಯಲು">ವಿಮೆ / ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಪಡೆಯಲು</option>
+            <option value="ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಸೌಲಭ್ಯ ಪಡೆಯಲು">ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಸೌಲಭ್ಯ ಪಡೆಯಲು</option>
+            <option value="ವಿದ್ಯಾರ್ಥಿ ಗುರುತಿನ ಚೀಟಿಗಾಗಿ">ವಿದ್ಯಾರ್ಥಿ ಗುರುತಿನ ಚೀಟಿಗಾಗಿ</option>
+        </select>
     </td>
 </tr>
             </tbody>
@@ -404,23 +440,91 @@
         </div>
 
     </div>
-
+<div id="cam-modal" class="cam-modal no-print">
+    <video id="cam-video" autoplay playsinline muted></video>
+    <div class="cam-row">
+        <button type="button" style="background:#27ae60;color:#fff;" onclick="takePhoto()">📸 ಫೋಟೋ ತೆಗೆಯಿರಿ</button>
+        <button type="button" style="background:#1565c0;color:#fff;" onclick="switchCamera()">🔄</button>
+        <button type="button" style="background:#fff;color:#000;" onclick="closeCamera()">✖ ರದ್ದು</button>
+    </div>
+</div>
     <!-- JavaScript to handle photo upload preview -->
-    <script>
-        function previewImage(event) {
-            const reader = new FileReader();
-            reader.onload = function() {
-                const output = document.getElementById('photo-preview');
-                const text = document.getElementById('photo-text');
-                output.src = reader.result;
-                output.style.display = 'block';
-                text.style.display = 'none';
-            };
-            if(event.target.files[0]){
-                reader.readAsDataURL(event.target.files[0]);
-            }
-        }
-    </script>
+   <script>
+var camStream = null, camFacing = 'environment';
+
+function showPhoto(src) {
+    var out = document.getElementById('photo-preview');
+    out.src = src;
+    out.style.display = 'block';
+    document.getElementById('photo-text').style.display = 'none';
+}
+
+function previewImage(event) {
+    var f = event.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function() { showPhoto(reader.result); };
+    reader.readAsDataURL(f);
+    event.target.value = '';
+}
+
+function openCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('camera-input').click();
+        return;
+    }
+    document.getElementById('cam-modal').style.display = 'flex';
+    startCam();
+}
+
+function startCam() {
+    stopCam();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing }, audio: false })
+        .then(function(stream) {
+            camStream = stream;
+            var v = document.getElementById('cam-video');
+            v.className = camFacing === 'user' ? 'mirror' : '';
+            v.srcObject = stream;
+            v.play();
+        })
+        .catch(function() {
+            closeCamera();
+            document.getElementById('camera-input').click();
+        });
+}
+
+function stopCam() {
+    if (camStream) {
+        camStream.getTracks().forEach(function(t) { t.stop(); });
+        camStream = null;
+    }
+}
+
+function closeCamera() {
+    stopCam();
+    document.getElementById('cam-modal').style.display = 'none';
+}
+
+function switchCamera() {
+    camFacing = camFacing === 'environment' ? 'user' : 'environment';
+    startCam();
+}
+
+function takePhoto() {
+    var v = document.getElementById('cam-video');
+    var w = v.videoWidth, h = v.videoHeight;
+    if (!w || !h) return;
+    var ratio = 100 / 120;
+    var sw = w, sh = h, sx = 0, sy = 0;
+    if (w / h > ratio) { sw = h * ratio; sx = (w - sw) / 2; }
+    else { sh = w / ratio; sy = (h - sh) / 2; }
+    var c = document.createElement('canvas');
+    c.width = 500; c.height = 600;
+    c.getContext('2d').drawImage(v, sx, sy, sw, sh, 0, 0, 500, 600);
+    showPhoto(c.toDataURL('image/jpeg', 0.9));
+    closeCamera();
+}
+</script>
 
 
 
